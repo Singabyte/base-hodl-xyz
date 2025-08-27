@@ -6,8 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { WagmiProvider, createConfig, http } from 'wagmi';
 import { 
   RainbowKitProvider, 
-  connectorsForWallets,
-  getDefaultWallets 
+  connectorsForWallets
 } from '@rainbow-me/rainbowkit';
 import {
   coinbaseWallet,

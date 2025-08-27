@@ -10,14 +10,15 @@ interface MiniKitProviderProps {
 export function MiniKitProvider({ children }: MiniKitProviderProps) {
 
   useEffect(() => {
-    const initializeSDK = () => {
+    const initializeSDK = async () => {
       try {
         // The SDK initializes automatically when imported
         // Check if we have context (indicates we're in a Mini App)
         if (sdk.context) {
+          const context = await sdk.context;
           console.log('MiniKit SDK initialized successfully');
-          console.log('Context:', sdk.context);
-          console.log('User:', sdk.context?.user);
+          console.log('Context:', context);
+          console.log('User:', context?.user);
         } else {
           console.log('Not in a Mini App context');
         }
@@ -40,7 +41,7 @@ export function useMiniKit() {
   const [isSDKReady, setIsSDKReady] = useState(false);
   const [isInMiniApp, setIsInMiniApp] = useState(false);
   const [user, setUser] = useState<{
-    fid?: string;
+    fid?: number;
     username?: string;
     displayName?: string;
     pfpUrl?: string;
@@ -49,25 +50,30 @@ export function useMiniKit() {
   useEffect(() => {
     // The SDK doesn't have a ready() method - it's immediately available
     // Check for context to determine if we're in a Mini App
-    try {
-      if (sdk.context) {
-        setIsInMiniApp(true);
-        // Only extract serializable user data to avoid DataCloneError
-        if (sdk.context.user) {
-          const userData = {
-            fid: sdk.context.user.fid,
-            username: sdk.context.user.username,
-            displayName: sdk.context.user.displayName,
-            pfpUrl: sdk.context.user.pfpUrl,
-            // Add any other serializable fields as needed
-          };
-          setUser(userData);
+    const checkContext = async () => {
+      try {
+        if (sdk.context) {
+          const context = await sdk.context;
+          setIsInMiniApp(true);
+          // Only extract serializable user data to avoid DataCloneError
+          if (context.user) {
+            const userData = {
+              fid: context.user.fid,
+              username: context.user.username,
+              displayName: context.user.displayName,
+              pfpUrl: context.user.pfpUrl,
+              // Add any other serializable fields as needed
+            };
+            setUser(userData);
+          }
         }
+      } catch (error) {
+        console.error('Error accessing MiniKit context:', error);
       }
-    } catch (error) {
-      console.error('Error accessing MiniKit context:', error);
-    }
-    setIsSDKReady(true);
+      setIsSDKReady(true);
+    };
+    
+    checkContext();
   }, []);
 
   // Return only serializable data, not the raw SDK context

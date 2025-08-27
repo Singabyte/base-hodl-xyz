@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { formatFarcasterShare, getWarpcastShareUrl, detectFrameContext } from '@/app/lib/farcaster'
+import { formatFarcasterShare, getWarpcastShareUrl } from '@/app/lib/farcaster'
 import sdk from '@farcaster/miniapp-sdk'
 import { useMiniKit } from '../providers/MiniKitProvider'
 
@@ -28,12 +28,7 @@ export default function ShareButton({
 }: ShareButtonProps) {
   const router = useRouter()
   const [showModal, setShowModal] = useState(false)
-  const [frameContext, setFrameContext] = useState<ReturnType<typeof detectFrameContext>>({ isFrame: false, platform: 'web' })
   const { isInMiniApp, isSDKReady } = useMiniKit()
-  
-  useEffect(() => {
-    setFrameContext(detectFrameContext())
-  }, [])
   
   const formatDuration = (durationStr: string) => {
     const durationMap: { [key: string]: string } = {

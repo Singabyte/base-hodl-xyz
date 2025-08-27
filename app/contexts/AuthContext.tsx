@@ -7,7 +7,7 @@ import sdk from '@farcaster/miniapp-sdk';
 import { useMiniKit } from '../providers/MiniKitProvider';
 
 interface FarcasterUser {
-  fid?: string;
+  fid?: number;
   username?: string;
   displayName?: string;
   pfpUrl?: string;
