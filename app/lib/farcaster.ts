@@ -191,10 +191,7 @@ export async function shareWithSDK(text: string, url?: string) {
     
     // Use compose cast action
     const shareUrl = getWarpcastShareUrl(text, url ? [url] : undefined);
-    await sdk.actions.openUrl({
-      url: shareUrl,
-      close: false
-    });
+    await sdk.actions.openUrl(shareUrl);
     
     return true;
   } catch (error) {
@@ -214,10 +211,7 @@ export async function viewProfile(username: string) {
     }
     
     // Open profile URL
-    await sdk.actions.openUrl({
-      url: `https://warpcast.com/${username}`,
-      close: false
-    });
+    await sdk.actions.openUrl(`https://warpcast.com/${username}`);
     
     return true;
   } catch (error) {

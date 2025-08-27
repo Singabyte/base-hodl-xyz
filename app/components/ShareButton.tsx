@@ -78,10 +78,7 @@ export default function ShareButton({
       // Use MiniKit SDK action if available
       if (isInMiniApp && isSDKReady && sdk.actions) {
         // Use SDK's compose cast action for cross-client compatibility
-        await sdk.actions.openUrl({
-          url: getWarpcastShareUrl(shareText, [shareUrl]),
-          close: false // Keep the Mini App open
-        });
+        await sdk.actions.openUrl(getWarpcastShareUrl(shareText, [shareUrl]));
       } else {
         // Fallback to window.open for non-Mini App contexts
         const farcasterUrl = getWarpcastShareUrl(shareText, [shareUrl])
@@ -105,10 +102,7 @@ export default function ShareButton({
     try {
       // Use MiniKit SDK action if available
       if (isInMiniApp && isSDKReady && sdk.actions) {
-        await sdk.actions.openUrl({
-          url: twitterUrl,
-          close: false // Keep the Mini App open
-        });
+        await sdk.actions.openUrl(twitterUrl);
       } else {
         window.open(twitterUrl, '_blank')
       }

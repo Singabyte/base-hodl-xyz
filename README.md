@@ -2,7 +2,7 @@
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](CONTRIBUTING.md)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyour-username%2Fmini-app-hodl&env=NEXT_PUBLIC_ONCHAINKIT_API_KEY,NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID,NEXT_PUBLIC_VAULT_ADDRESS&envDescription=API%20Keys%20needed%20for%20HODL%20Vault&envLink=https%3A%2F%2Fgithub.com%2Fyour-username%2Fmini-app-hodl%2Fblob%2Fmain%2F.env.example)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fivan-singabyte%2Fbase-hodl-xyz&env=NEXT_PUBLIC_ONCHAINKIT_API_KEY,NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID,NEXT_PUBLIC_VAULT_ADDRESS&envDescription=API%20Keys%20needed%20for%20HODL%20Vault&envLink=https%3A%2F%2Fgithub.com%2Fivan-singabyte%2Fbase-hodl-xyz%2Fblob%2Fmain%2F.env.example)
 
 A decentralized application for locking tokens with time-based restrictions on the Base network. Built with Next.js, OnchainKit, and smart contracts.
 
@@ -26,8 +26,8 @@ A decentralized application for locking tokens with time-based restrictions on t
 
 1. Clone the repository:
 ```bash
-git clone [your-repo-url]
-cd mini-app-hodl
+git clone https://github.com/ivan-singabyte/base-hodl-xyz
+cd base-hodl-xyz
 ```
 
 2. Install dependencies:
@@ -45,7 +45,7 @@ cp .env.example .env.local
 NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_key
 NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID=your_project_id
 NEXT_PUBLIC_VAULT_ADDRESS=deployed_contract_address
-NEXT_PUBLIC_URL=http://localhost:3000
+NEXT_PUBLIC_URL=https://base-hodl.xyz
 ```
 
 ## 🏃‍♂️ Development
@@ -81,7 +81,7 @@ See [Deployment Guide](docs/TECHNICAL_ARCHITECTURE.md) for detailed instructions
 ## 📂 Project Structure
 
 ```
-mini-app-hodl/
+base-hodl-xyz/
 ├── app/                    # Next.js app directory
 │   ├── components/         # React components
 │   ├── contexts/          # React contexts
@@ -143,15 +143,15 @@ Thanks goes to these wonderful people:
 ## 🆘 Support
 
 - 📖 Documentation: [docs/](docs/)
-- 💬 Discussions: [GitHub Discussions](https://github.com/your-username/mini-app-hodl/discussions)
-- 🐛 Issues: [GitHub Issues](https://github.com/your-username/mini-app-hodl/issues)
-- 🔒 Security: Report security vulnerabilities privately via [Security Tab](https://github.com/your-username/mini-app-hodl/security)
+- 💬 Discussions: [GitHub Discussions](https://github.com/ivan-singabyte/base-hodl-xyz/discussions)
+- 🐛 Issues: [GitHub Issues](https://github.com/ivan-singabyte/base-hodl-xyz/issues)
+- 🔒 Security: Report security vulnerabilities privately via [Security Tab](https://github.com/ivan-singabyte/base-hodl-xyz/security)
 
 ## 🚀 Quick Deploy
 
 Deploy your own instance with one click:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyour-username%2Fmini-app-hodl&env=NEXT_PUBLIC_ONCHAINKIT_API_KEY,NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID,NEXT_PUBLIC_VAULT_ADDRESS&envDescription=API%20Keys%20needed%20for%20HODL%20Vault&envLink=https%3A%2F%2Fgithub.com%2Fyour-username%2Fmini-app-hodl%2Fblob%2Fmain%2F.env.example)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fivan-singabyte%2Fbase-hodl-xyz&env=NEXT_PUBLIC_ONCHAINKIT_API_KEY,NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID,NEXT_PUBLIC_VAULT_ADDRESS&envDescription=API%20Keys%20needed%20for%20HODL%20Vault&envLink=https%3A%2F%2Fgithub.com%2Fivan-singabyte%2Fbase-hodl-xyz%2Fblob%2Fmain%2F.env.example)
 
 ---
 

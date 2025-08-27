@@ -31,6 +31,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# deployment
+deployment-plan.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
